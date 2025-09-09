@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up - Chit Management</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('Bg_image/CMF_bg_image.png') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .signup-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .submit-btn:hover {
+      background: #0056b3;
+    }
+
+    .login-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      color: #007bff;
+    }
+
+    .login-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="signup-container">
+  <h2>Create Your Account</h2>
+  <form action="connectionPage.jsp" method="post">
+    <label for="fname">First Name</label>
+    <input type="text" id="fname" name="fname" required />
+
+    <label for="lname">Last Name</label>
+    <input type="text" id="lname" name="lname" required />
+
+    <label for="email">Email ID</label>
+    <input type="email" id="email" name="email" required />
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required />
+
+    <label for="month">Current Month</label>
+    <input type="month" id="month" name="month" required readonly />
+
+        <script>
+            const today = new Date();
+            const currentMonth = today.toISOString().slice(0, 7);
+            document.getElementById('month').value = currentMonth;
+        </script>
+
+
+    <label for="location">Location</label>
+    <select id="location" name="location" required>
+      <option value="">Select your location</option>
+      <option value="Indiranagar">Indiranagar</option>
+      <option value="Koramangala">Koramangala</option>
+      <option value="Whitefield">Whitefield</option>
+      <option value="HSR Layout">HSR Layout</option>
+      <option value="Jayanagar">Jayanagar</option>
+      <option value="Malleshwaram">Malleshwaram</option>
+      <option value="BTM Layout">BTM Layout</option>
+      <option value="Marathahalli">Marathahalli</option>
+      <option value="Hebbal">Hebbal</option>
+      <option value="Electronic City">Electronic City</option>
+      <option value="Yelahanka">Yelahanka</option>
+      <option value="Rajajinagar">Rajajinagar</option>
+      <option value="Banashankari">Banashankari</option>
+      <option value="Basavanagudi">Basavanagudi</option>
+      <option value="Ulsoor">Ulsoor</option>
+      <option value="Shivaji Nagar">Shivaji Nagar</option>
+      <option value="KR Puram">KR Puram</option>
+      <option value="Frazer Town">Frazer Town</option>
+      <option value="J.P. Nagar">J.P. Nagar</option>
+      <option value="Vijayanagar">Vijayanagar</option>
+      <option value="Richmond Town">Richmond Town</option>
+      <option value="Sadashivanagar">Sadashivanagar</option>
+      <option value="Domlur">Domlur</option>
+      <option value="Sanjaynagar">Sanjaynagar</option>
+      <option value="Peenya">Peenya</option>
+      <option value="Sarjapur Road">Sarjapur Road</option>
+    </select>
+
+    <button type="submit" class="submit-btn">Create Account</button>
+  </form>
+
+  <a href="index.html" class="login-link">Already have an account? Log In</a>
+</div>
+
+</body>
+</html>

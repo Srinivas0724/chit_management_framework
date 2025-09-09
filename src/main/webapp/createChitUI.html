@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Chit</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Your existing styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: url('Bg_image/CMF_bg_image.png') no-repeat center center/cover;
+            color: #333;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .btn {
+            background: #1ABC9C;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #16A085;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            const members = parseInt(document.getElementById('totalMembers').value);
+            const amount = parseFloat(document.getElementById('totalAmount').value);
+
+            // Validation checks
+            if (totalMembers <= 4 && totalAmount <= 100000) {
+                alert("❌ If members are 4 or less, the amount must be ₹100,000 or less.");
+                return false; // Prevent form submission
+            }
+
+            if (totalMembers > 4 && totalAmount >= 800000) {
+                alert("❌ If members are more than 4, the amount must be ₹800,000 or less.");
+                return false; // Prevent form submission
+            }
+
+            // If all validations pass, allow form submission
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Create New Chit</h2>
+        <form action="createChit.jsp" method="post" >
+            <div class="form-group">
+                <label for="adminAssigned">Admin Assigned:</label>
+                <input type="text" id="adminAssigned" name="adminAssigned" required>
+            </div>
+            <div class="form-group">
+                <label for="totalAmount">Total Amount:</label>
+                <input type="number" id="totalAmount" name="totalAmount" required>
+            </div>
+            <div class="form-group">
+                <label for="totalMembers">Total Members:</label>
+                <input type="number" id="totalMembers" name="totalMembers" required>
+            </div>
+            <div class="form-group">
+                <label for="durationFrom">Duration From:</label>
+                <input type="date" id="durationFrom" name="durationFrom" required>
+            </div>
+            <div class="form-group">
+                <label for="durationTo">Duration To:</label>
+                <input type="date" id="durationTo" name="durationTo" required>
+            </div>
+            <button type="submit" class="btn">Create Chit</button>
+        </form>
+    </div>
+
+</body>
+</html>
